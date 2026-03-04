@@ -1,0 +1,121 @@
+:root {
+    --bg-dark: #090b0d; /* Deep black from image */
+    --primary-green: #00ff88;
+    --card-bg: #161a1f;
+    --inner-box: #242933;
+    --text-white: #ffffff;
+    --text-gray: #a0a0a0;
+    --danger: #ff4d4d;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Hero Section Layout */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    padding: 100px 10%;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.gradient-text {
+    color: var(--primary-green);
+    display: block; /* Force "Regional Safety" to new line */
+}
+
+p {
+    font-size: 1.2rem;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+.btn-group {
+    display: flex;
+    gap: 20px;
+}
+
+.primary-btn {
+    background: var(--primary-green);
+    color: #000;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.secondary-btn {
+    background: transparent;
+    color: white;
+    border: 1px solid #444;
+    padding: 15px 35px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* The Live Analysis Card */
+.demo-card {
+    background: var(--card-bg);
+    width: 400px;
+    height: 300px;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    border: 1px solid #1f242d;
+}
+
+.demo-card h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.analysis-inner {
+    background: var(--inner-box);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 80px;
+}
+
+.analysis-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.risk-line {
+    width: 2px;
+    height: 20px;
+    background: var(--danger);
+    margin-right: 10px;
+}

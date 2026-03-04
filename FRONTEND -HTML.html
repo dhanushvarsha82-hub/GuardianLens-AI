@@ -1,0 +1,84 @@
+gitgit <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GuardianLens AI – Smart Regional Safety Monitoring</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Guardian<span>Lens</span></div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Demo</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">AI Powered Safety Monitoring</div>
+            <h1>Smart <span class="gradient-text">Regional Safety</span></h1>
+            <p>GuardianLens AI monitors regional risks and provides real-time alerts.</p>
+            <button class="primary-btn">Get Started</button>
+            <button class="secondary-btn" id="liveDemoBtn">Live Demo</button>
+        </div>
+
+        <div class="demo-card">
+            <h3>Live Analysis</h3>
+            <div class="chat-box" id="analysisOutput">
+                <div class="message">System ready. Click 'Live Demo' to upload a screenshot.</div>
+            </div>
+        </div>
+    </section>
+
+    <input type="file" id="fileInput" style="display: none;" accept="image/*">
+
+    <script>
+        const demoBtn = document.getElementById('liveDemoBtn');
+        const fileInput = document.getElementById('fileInput');
+        const analysisOutput = document.getElementById('analysisOutput');
+
+        // Open file picker when button is clicked
+        demoBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // Handle file selection
+        fileInput.onchange = async () => {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            analysisOutput.innerHTML = '<div class="message">Processing feed via AI...</div>';
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            try {
+               const response = await fetch('http://127.0.0.1:8000/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                // Dynamic UI update based on risk
+                const statusColor = data.risk_level === 'High' ? '#ff4d4d' : '#00ff88';
+
+                analysisOutput.innerHTML = `
+                    <div class="message">${data.analysis}</div>
+                    <div class="analysis-tag" style="border-left: 3px solid ${statusColor}; color: ${statusColor};">
+                        ⚠ Risk Level: ${data.risk_level}
+                    </div>
+                `;
+            } catch (error) {
+                analysisOutput.innerHTML = '<div class="message" style="color: #ff4d4d;">Error: Ensure your Python backend is running.</div>';
+            }
+        };
+    </script>
+</body>
+</html>
